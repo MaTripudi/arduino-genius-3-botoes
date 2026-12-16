@@ -31,3 +31,7 @@ Protótipo de jogo da memória inspirado no **Genius** para **Arduino UNO**, uti
 1. Abra o arquivo `genius_multiplexado/genius_multiplexado.ino` na **Arduino IDE**.
 2. Selecione a placa **Arduino Uno** e a porta serial correspondente.
 3. Faça o **Upload** para a placa e aperte o botão em `D5` para jogar.
+
+## Montagem do circuito
+
+![Circuito do Genius na protoboard](docs/circuito.png)
