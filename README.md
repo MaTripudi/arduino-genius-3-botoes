@@ -1,40 +1,33 @@
-# Genius 3 Botões com Arduino
+# 🔴🟡🟢🔵 Genius com Multiplexação de Pinos — Arduino
 
-Protótipo de um jogo da memória inspirado no clássico **Genius**, desenvolvido para **Arduino UNO** utilizando **3 botões**, **1 buzzer** (para diferenciar os passos pelos sons) e **2 LEDs** (verde para avanço de fase e vermelho para erro).
+Protótipo de jogo da memória inspirado no **Genius** para **Arduino UNO**, utilizando **multiplexação de pinos** para economizar portas digitais, botão dedicado para iniciar/reiniciar e feedback sonoro via **buzzer**.
 
-## Como o jogo funciona
+## Como funciona
 
-1. A cada rodada, o Arduino sorteia um dos 3 botões e adiciona à sequência.
-2. O sistema reproduz a sequência tocando a nota musical correspondente de cada botão e piscando o **LED verde**.
-3. O jogador deve repetir a sequência pressionando os botões na mesma ordem.
-4. **Acertou:** o **LED verde** sinaliza a passagem de fase com um som de confirmação e a sequência aumenta em 1 passo.
-5. **Errou:** o **LED vermelho** acende acompanhado de um som grave e o jogo reinicia do nível 1.
+1. Com o jogo em espera, pressione o **botão Iniciar** (`D5`) para começar uma nova partida.
+2. A cada rodada, o código sorteia um novo passo (de 0 a 2) e adiciona à sequência.
+3. O Arduino exibe a sequência alternando os pinos de cor para saída (`OUTPUT`) e tocando frequências distintas no buzzer (`300 Hz`, `400 Hz` e `500 Hz`), retornando os pinos para `INPUT_PULLUP` em seguida.
+4. Na sua vez, pressione os botões na mesma ordem exibida. O código aplica *debounce* e aguarda soltar o botão para evitar cliques duplicados.
+5. Se errar (ou pressionar o botão de iniciar no meio da rodada), toca o som de *game over*, pisca os pinos e encerra a partida para um novo início.
 
-## Componentes utilizados
+## Componentes
 
 - 1x Arduino UNO (ou compatível)
-- 3x Push buttons (botões táteis)
-- 1x LED verde
-- 1x LED vermelho
-- 2x Resistores de 220 Ω (para os LEDs)
+- 4x Push buttons (3 para as cores/passos + 1 para iniciar/reiniciar)
 - 1x Buzzer
+- LEDs e resistores (conforme a montagem utilizada no circuito)
 - Protoboard e jumpers
 
 ## Pinagem
 
-| Componente | Pino no Arduino | Observações |
+| Componente | Pino | Observação |
 | :--- | :--- | :--- |
-| Botão 1 (Dó - 262 Hz) | `D2` | Configurado com `INPUT_PULLUP` (outro lado no `GND`) |
-| Botão 2 (Mi - 330 Hz) | `D3` | Configurado com `INPUT_PULLUP` (outro lado no `GND`) |
-| Botão 3 (Sol - 392 Hz) | `D4` | Configurado com `INPUT_PULLUP` (outro lado no `GND`) |
-| LED Verde | `D8` | Com resistor de 220 Ω em série e cátodo no `GND` |
-| LED Vermelho | `D9` | Com resistor de 220 Ω em série e cátodo no `GND` |
-| Buzzer | `D10` | Positivo no `D10` e negativo no `GND` |
+| Botões / Saídas de Cor (x3) | `D2`, `D3`, `D4` | Alternam entre `INPUT_PULLUP` (leitura) e `OUTPUT` (sinal) |
+| Botão Iniciar / Reiniciar | `D5` | Configurado com `INPUT_PULLUP` (outro lado no `GND`) |
+| Buzzer | `D9` | Saída de áudio (`tone()`) |
 
 ## Como executar
 
-1. Monte o circuito na protoboard conforme a tabela de pinagem.
-2. Abra o arquivo `genius_3_botoes/genius_3_botoes.ino` na **Arduino IDE**.
-3. Selecione a placa **Arduino Uno** e a porta serial correspondente (ex.: `/dev/ttyUSB0` ou `/dev/ttyACM0` no Linux).
-   > **Nota no Linux:** caso ocorra erro de permissão na porta serial, adicione seu usuário ao grupo `dialout` (`sudo usermod -a -G dialout $USER`) e reinicie a sessão.
-4. Clique em **Upload** para enviar o código à placa.
+1. Abra o arquivo `genius_multiplexado/genius_multiplexado.ino` na **Arduino IDE**.
+2. Selecione a placa **Arduino Uno** e a porta serial correspondente.
+3. Faça o **Upload** para a placa e aperte o botão em `D5` para jogar.
