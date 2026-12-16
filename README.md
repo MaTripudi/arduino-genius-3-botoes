@@ -34,4 +34,4 @@ Protótipo de jogo da memória inspirado no **Genius** para **Arduino UNO**, uti
 
 ## Montagem do circuito
 
-![Circuito do Genius na protoboard](docs/circuito.png)
+![Circuito do Genius na protoboard](circuito.png)
